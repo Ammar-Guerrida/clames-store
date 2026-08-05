@@ -8,7 +8,9 @@ export const en = {
     kids: 'Kids',
     summer: 'Summer',
     winter: 'Winter',
-    contact: 'Contact'
+    contact: 'Contact',
+    menu: 'Menu',
+    close: 'Close'
   },
   common: {
     shopNow: 'Shop Now',

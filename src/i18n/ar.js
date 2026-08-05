@@ -8,7 +8,9 @@ export const ar = {
     kids: 'أطفال',
     summer: 'الصيف',
     winter: 'الشتاء',
-    contact: 'تواصل معنا'
+    contact: 'تواصل معنا',
+    menu: 'القائمة',
+    close: 'إغلاق'
   },
   common: {
     shopNow: 'تسوق الآن',

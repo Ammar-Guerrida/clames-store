@@ -289,27 +289,91 @@ main {
   padding: 7px 12px;
 }
 
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 11, 0.45);
+  z-index: 55;
+}
+
 .mobile-menu {
-  list-style: none;
-  margin: 0;
-  padding: 0 24px 20px;
+  position: absolute;
+  top: var(--header-h);
+  inset-inline: 0;
+  z-index: 56;
+  max-height: calc(100vh - var(--header-h));
+  overflow-y: auto;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 8px 24px 20px;
 }
 
-.mobile-menu li {
+.mobile-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 6px;
   border-bottom: 1px solid var(--line);
 }
 
-.mobile-menu a {
+.mobile-menu-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mobile-menu-close {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.mobile-menu-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mobile-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-links li {
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-links a {
   display: block;
   padding: 14px 2px;
   font-size: 1rem;
   color: var(--ink);
 }
 
-.mobile-menu a.active {
+.mobile-links a.active {
   color: var(--accent);
+}
+
+.mobile-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+  flex-wrap: wrap;
+}
+
+.mobile-menu .search-panel {
+  position: static;
+  width: 100%;
+  max-height: none;
+  margin-top: 10px;
 }
 
 /* Promo bar sits BELOW the nav (nav is first). */

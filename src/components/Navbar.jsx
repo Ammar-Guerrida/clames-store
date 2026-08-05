@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { useLang } from '../i18n/LanguageContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
@@ -24,6 +24,29 @@ export default function Navbar() {
   ];
 
   const close = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.classList.add('no-scroll');
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.classList.remove('no-scroll');
+    };
+  }, [menuOpen]);
+
+  const openWishlist = () => {
+    setWishOpen(true);
+    close();
+  };
+
+  const openCart = () => {
+    setCartOpen(true);
+    close();
+  };
 
   return (
     <header className="navbar">
@@ -55,10 +78,10 @@ export default function Navbar() {
           >
             {theme === 'dark' ? '☀️' : '🌙'}
           </button>
-          <button className="cart-btn" onClick={() => setWishOpen(true)} aria-label={t.wishlist.title}>
+          <button className="cart-btn" onClick={openWishlist} aria-label={t.wishlist.title}>
             ♥<span className={`badge wish ${wishCount > 0 ? 'show' : ''}`}>{wishCount}</span>
           </button>
-          <button className="cart-btn" onClick={() => setCartOpen(true)} aria-label={t.cart.title}>
+          <button className="cart-btn" onClick={openCart} aria-label={t.cart.title}>
             🛒<span className={`badge ${count > 0 ? 'show' : ''}`}>{count}</span>
           </button>
           <button
@@ -69,9 +92,21 @@ export default function Navbar() {
             {menuOpen ? '✕' : '☰'}
           </button>
         </div>
+      </nav>
 
-        {menuOpen && (
-          <ul className="mobile-menu">
+      {menuOpen && (
+        <div className="menu-backdrop" onClick={close} />
+      )}
+
+      {menuOpen && (
+        <div className="mobile-menu" role="dialog" aria-modal="true">
+          <div className="mobile-menu-head">
+            <span className="mobile-menu-title">{t.nav.menu}</span>
+            <button className="mobile-menu-close" onClick={close} aria-label={t.nav.close}>
+              ✕
+            </button>
+          </div>
+          <ul className="mobile-links">
             {links.map((l) => (
               <li key={l.to}>
                 <NavLink
@@ -85,8 +120,18 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-        )}
-      </nav>
+          <div className="mobile-icons">
+            <SearchBar />
+            <button className="cart-btn" onClick={openWishlist} aria-label={t.wishlist.title}>
+              ♥<span className={`badge wish ${wishCount > 0 ? 'show' : ''}`}>{wishCount}</span>
+            </button>
+            <button className="cart-btn" onClick={openCart} aria-label={t.cart.title}>
+              🛒<span className={`badge ${count > 0 ? 'show' : ''}`}>{count}</span>
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="promo-bar">{t.common.freeShipping}</div>
     </header>
   );
