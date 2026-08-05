@@ -294,19 +294,46 @@ main {
   inset: 0;
   background: rgba(10, 14, 11, 0.45);
   z-index: 55;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.menu-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .mobile-menu {
-  position: absolute;
-  top: var(--header-h);
-  inset-inline: 0;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
   z-index: 56;
-  max-height: calc(100vh - var(--header-h));
+  width: min(320px, 85vw);
+  height: 100dvh;
   overflow-y: auto;
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
   box-shadow: var(--shadow);
   padding: 8px 24px 20px;
+  transform: translateX(100%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease,
+    visibility 0.35s;
+}
+
+[dir='rtl'] .mobile-menu {
+  transform: translateX(-100%);
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
 }
 
 .mobile-menu-head {

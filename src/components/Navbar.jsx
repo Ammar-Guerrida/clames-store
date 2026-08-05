@@ -94,43 +94,48 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {menuOpen && (
-        <div className="menu-backdrop" onClick={close} />
-      )}
+      <div
+        className="menu-backdrop"
+        onClick={close}
+        aria-hidden={!menuOpen}
+      />
 
-      {menuOpen && (
-        <div className="mobile-menu" role="dialog" aria-modal="true">
-          <div className="mobile-menu-head">
-            <span className="mobile-menu-title">{t.nav.menu}</span>
-            <button className="mobile-menu-close" onClick={close} aria-label={t.nav.close}>
-              ✕
-            </button>
-          </div>
-          <ul className="mobile-links">
-            {links.map((l) => (
-              <li key={l.to}>
-                <NavLink
-                  to={l.to}
-                  end
-                  className={({ isActive }) => (isActive ? 'active' : '')}
-                  onClick={close}
-                >
-                  {l.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-          <div className="mobile-icons">
-            <SearchBar />
-            <button className="cart-btn" onClick={openWishlist} aria-label={t.wishlist.title}>
-              ♥<span className={`badge wish ${wishCount > 0 ? 'show' : ''}`}>{wishCount}</span>
-            </button>
-            <button className="cart-btn" onClick={openCart} aria-label={t.cart.title}>
-              🛒<span className={`badge ${count > 0 ? 'show' : ''}`}>{count}</span>
-            </button>
-          </div>
+      <div
+        className={`mobile-menu ${menuOpen ? 'open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!menuOpen}
+      >
+        <div className="mobile-menu-head">
+          <span className="mobile-menu-title">{t.nav.menu}</span>
+          <button className="mobile-menu-close" onClick={close} aria-label={t.nav.close}>
+            ✕
+          </button>
         </div>
-      )}
+        <ul className="mobile-links">
+          {links.map((l) => (
+            <li key={l.to}>
+              <NavLink
+                to={l.to}
+                end
+                className={({ isActive }) => (isActive ? 'active' : '')}
+                onClick={close}
+              >
+                {l.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <div className="mobile-icons">
+          <SearchBar />
+          <button className="cart-btn" onClick={openWishlist} aria-label={t.wishlist.title}>
+            ♥<span className={`badge wish ${wishCount > 0 ? 'show' : ''}`}>{wishCount}</span>
+          </button>
+          <button className="cart-btn" onClick={openCart} aria-label={t.cart.title}>
+            🛒<span className={`badge ${count > 0 ? 'show' : ''}`}>{count}</span>
+          </button>
+        </div>
+      </div>
 
       <div className="promo-bar">{t.common.freeShipping}</div>
     </header>
