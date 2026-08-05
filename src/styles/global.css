@@ -289,10 +289,6 @@ main {
   padding: 7px 12px;
 }
 
-.mobile-toggles {
-  display: none;
-}
-
 .mobile-menu {
   list-style: none;
   margin: 0;
@@ -336,27 +332,9 @@ main {
     display: block;
   }
 
-  .nav-actions .util-toggle,
+  .nav-actions .search,
   .nav-actions .cart-btn {
     display: none;
-  }
-
-  .mobile-toggles {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    align-items: center;
-    padding: 10px 24px 12px;
-    border-top: 1px solid var(--line);
-    background: var(--bg);
-  }
-
-  .mobile-toggles .util-toggle {
-    font-size: 0.8rem;
-  }
-
-  .mobile-cart {
-    margin-inline-start: auto;
   }
 }
 

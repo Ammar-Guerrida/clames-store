@@ -70,33 +70,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        <div className={`mobile-toggles ${menuOpen ? 'open' : ''}`}>
-          <button className="util-toggle" onClick={toggle}>
-            {t.lang.label}
-          </button>
-          <button className="util-toggle" onClick={toggleTheme}>
-            {theme === 'dark' ? '☀️' : '🌙'}
-          </button>
-          <button
-            className="util-toggle"
-            onClick={() => {
-              setWishOpen(true);
-              setMenuOpen(false);
-            }}
-          >
-            ♥{wishCount > 0 ? ` (${wishCount})` : ''}
-          </button>
-          <button
-            className="util-toggle mobile-cart"
-            onClick={() => {
-              setCartOpen(true);
-              setMenuOpen(false);
-            }}
-          >
-            🛒{count > 0 ? ` (${count})` : ''}
-          </button>
-        </div>
-
         {menuOpen && (
           <ul className="mobile-menu">
             {links.map((l) => (
