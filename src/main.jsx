@@ -1,0 +1,25 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App.jsx';
+import { LanguageProvider } from './i18n/LanguageContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
+import { CartProvider } from './context/CartContext.jsx';
+import { WishlistProvider } from './context/WishlistContext.jsx';
+import './styles/global.css';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <BrowserRouter>
+      <LanguageProvider>
+        <ThemeProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <App />
+            </WishlistProvider>
+          </CartProvider>
+        </ThemeProvider>
+      </LanguageProvider>
+    </BrowserRouter>
+  </StrictMode>
+);
