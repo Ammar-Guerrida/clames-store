@@ -95,7 +95,7 @@ export default function Navbar() {
       </nav>
 
       <div
-        className="menu-backdrop"
+        className={`menu-backdrop${menuOpen ? ' open' : ''}`}
         onClick={close}
         aria-hidden={!menuOpen}
       />
