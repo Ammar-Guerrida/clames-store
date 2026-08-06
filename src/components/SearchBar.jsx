@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n/LanguageContext.jsx';
 import { products } from '../data/products.js';
+import { Search } from './icons.jsx';
 
 export default function SearchBar() {
   const { t, lang } = useLang();
@@ -41,7 +42,7 @@ export default function SearchBar() {
         onClick={() => setOpen((o) => !o)}
         aria-label={t.search.placeholder}
       >
-        🔍
+        <Search size={20} />
       </button>
       {open && (
         <div className="search-panel">

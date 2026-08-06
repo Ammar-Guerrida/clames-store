@@ -7,6 +7,7 @@ import { byId, products } from '../data/products.js';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
 import Reveal from '../components/Reveal.jsx';
+import { Heart, Minus, Plus, ArrowLeft } from '../components/icons.jsx';
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -73,9 +74,9 @@ export default function ProductDetail() {
                 <label className="size-select field">
                   <span>{t.common.qty}</span>
                   <div className="qty">
-                    <button onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
+                    <button onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus size={14} /></button>
                     <span>{qty}</span>
-                    <button onClick={() => setQty((q) => q + 1)}>+</button>
+                    <button onClick={() => setQty((q) => q + 1)}><Plus size={14} /></button>
                   </div>
                 </label>
               </div>
@@ -88,11 +89,11 @@ export default function ProductDetail() {
                   className={`btn btn-lg ${wished ? 'wished' : ''}`}
                   onClick={() => toggle(p.id)}
                 >
-                  {wished ? '♥' : '♡'} {t.wishlist.title}
+                  {wished ? <Heart size={20} fill="currentColor" strokeWidth={0} /> : <Heart size={20} />} {t.wishlist.title}
                 </button>
               </div>
 
-              <Link to="/" className="view-all">{t.product.back} ←</Link>
+              <Link to="/" className="view-all">{t.product.back} <ArrowLeft size={16} /></Link>
             </div>
           </div>
         </Reveal>

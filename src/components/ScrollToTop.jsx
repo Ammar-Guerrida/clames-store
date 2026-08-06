@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArrowUp } from './icons.jsx';
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
@@ -15,7 +16,7 @@ export default function ScrollToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll to top"
     >
-      ↑
+      <ArrowUp size={24} />
     </button>
   );
 }

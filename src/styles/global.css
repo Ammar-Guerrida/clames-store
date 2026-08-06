@@ -236,6 +236,9 @@ main {
 
 .cart-btn {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -281,6 +284,8 @@ main {
 
 .hamburger {
   display: none;
+  align-items: center;
+  justify-content: center;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -420,7 +425,7 @@ main {
   }
 
   .hamburger {
-    display: block;
+    display: inline-flex;
   }
 
   .nav-actions .search,
@@ -442,6 +447,9 @@ main {
   padding: 8px 12px;
   color: var(--ink);
   transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .search-toggle:hover,
@@ -730,6 +738,10 @@ main {
 .trust-icon {
   font-size: 1.6rem;
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
 }
 
 .trust-item strong {
@@ -794,6 +806,9 @@ main {
   font-weight: 700;
   color: var(--gold);
   font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 /* ============ Featured ============ */
@@ -819,6 +834,9 @@ main {
   font-weight: 600;
   font-size: 0.92rem;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .view-all:hover {
@@ -956,6 +974,13 @@ main {
   color: var(--gold);
   letter-spacing: 1px;
   font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.stars .star {
+  display: inline-flex;
 }
 
 .stars .star.dim {
@@ -1412,6 +1437,9 @@ main {
   border: none;
   font-size: 1.3rem;
   color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .drawer-empty {
@@ -1500,6 +1528,9 @@ main {
   color: var(--ink);
   padding: 4px 10px;
   font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .qty span {
@@ -1555,6 +1586,9 @@ main {
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-shadow: 0 8px 22px var(--accent-soft);
   opacity: 0;
   transform: translateY(14px);
@@ -1665,4 +1699,10 @@ main {
     border-left: none;
     border-right: none;
   }
+}
+
+/* ============ RTL icon flips ============ */
+[dir='rtl'] .tile-cta svg,
+[dir='rtl'] .view-all svg {
+  transform: scaleX(-1);
 }

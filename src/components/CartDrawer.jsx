@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n/LanguageContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import { X, Check, Minus, Plus } from './icons.jsx';
 
 export default function CartDrawer() {
   const { t, lang } = useLang();
@@ -36,12 +37,12 @@ export default function CartDrawer() {
           <h2>
             {t.cart.title} <span className="drawer-count">({count})</span>
           </h2>
-          <button className="drawer-close" onClick={close}>✕</button>
+          <button className="drawer-close" onClick={close}><X size={22} /></button>
         </div>
 
         {ordered ? (
           <div className="drawer-empty">
-            <span className="order-ok">✓</span>
+            <span className="order-ok"><Check size={44} strokeWidth={3} /></span>
             <h3>{t.cart.orderPlaced}</h3>
             <p>{t.cart.orderThanks}</p>
             <button className="btn btn-solid" onClick={close}>
@@ -72,9 +73,9 @@ export default function CartDrawer() {
                     </p>
                     <div className="drawer-controls">
                       <div className="qty">
-                        <button onClick={() => changeQty(i.id, i.size, -1)}>−</button>
+                        <button onClick={() => changeQty(i.id, i.size, -1)}><Minus size={14} /></button>
                         <span>{i.qty}</span>
-                        <button onClick={() => changeQty(i.id, i.size, 1)}>+</button>
+                        <button onClick={() => changeQty(i.id, i.size, 1)}><Plus size={14} /></button>
                       </div>
                       <button className="remove" onClick={() => remove(i.id, i.size)}>
                         {t.cart.remove}

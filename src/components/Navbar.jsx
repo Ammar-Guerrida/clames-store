@@ -5,6 +5,7 @@ import { useTheme } from '../context/ThemeContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { useWishlist } from '../context/WishlistContext.jsx';
 import SearchBar from './SearchBar.jsx';
+import { Sun, Moon, Heart, ShoppingCart, Menu, X } from './icons.jsx';
 
 export default function Navbar() {
   const { t, toggle } = useLang();
@@ -76,20 +77,20 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? t.theme.light : t.theme.dark}
           >
-            {theme === 'dark' ? '☀️' : '🌙'}
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button className="cart-btn" onClick={openWishlist} aria-label={t.wishlist.title}>
-            ♥<span className={`badge wish ${wishCount > 0 ? 'show' : ''}`}>{wishCount}</span>
+            <Heart size={20} /><span className={`badge wish ${wishCount > 0 ? 'show' : ''}`}>{wishCount}</span>
           </button>
           <button className="cart-btn" onClick={openCart} aria-label={t.cart.title}>
-            🛒<span className={`badge ${count > 0 ? 'show' : ''}`}>{count}</span>
+            <ShoppingCart size={20} /><span className={`badge ${count > 0 ? 'show' : ''}`}>{count}</span>
           </button>
           <button
             className="hamburger"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="menu"
           >
-            {menuOpen ? '✕' : '☰'}
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </nav>
@@ -109,7 +110,7 @@ export default function Navbar() {
         <div className="mobile-menu-head">
           <span className="mobile-menu-title">{t.nav.menu}</span>
           <button className="mobile-menu-close" onClick={close} aria-label={t.nav.close}>
-            ✕
+            <X size={22} />
           </button>
         </div>
         <ul className="mobile-links">
@@ -129,10 +130,10 @@ export default function Navbar() {
         <div className="mobile-icons">
           <SearchBar />
           <button className="cart-btn" onClick={openWishlist} aria-label={t.wishlist.title}>
-            ♥<span className={`badge wish ${wishCount > 0 ? 'show' : ''}`}>{wishCount}</span>
+            <Heart size={20} /><span className={`badge wish ${wishCount > 0 ? 'show' : ''}`}>{wishCount}</span>
           </button>
           <button className="cart-btn" onClick={openCart} aria-label={t.cart.title}>
-            🛒<span className={`badge ${count > 0 ? 'show' : ''}`}>{count}</span>
+            <ShoppingCart size={20} /><span className={`badge ${count > 0 ? 'show' : ''}`}>{count}</span>
           </button>
         </div>
       </div>

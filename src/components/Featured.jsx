@@ -3,6 +3,7 @@ import { useLang } from '../i18n/LanguageContext.jsx';
 import { bySeason } from '../data/products.js';
 import ProductCard from './ProductCard.jsx';
 import Reveal from './Reveal.jsx';
+import { ArrowRight } from './icons.jsx';
 
 export default function Featured() {
   const { t } = useLang();
@@ -15,7 +16,7 @@ export default function Featured() {
         <div className="feature-head">
           <h3>{title}</h3>
           <Link to={to} className="view-all">
-            {label} →
+            {label} <ArrowRight size={16} />
           </Link>
         </div>
       </Reveal>

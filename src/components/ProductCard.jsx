@@ -4,6 +4,7 @@ import { useLang } from '../i18n/LanguageContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { useWishlist } from '../context/WishlistContext.jsx';
 import Stars from './Stars.jsx';
+import { Heart, Plus, Check } from './icons.jsx';
 
 export default function ProductCard({ product, qty }) {
   const { t, lang } = useLang();
@@ -36,10 +37,10 @@ export default function ProductCard({ product, qty }) {
           onClick={() => toggle(product.id)}
           aria-label={t.wishlist.title}
         >
-          {wished ? '♥' : '♡'}
+          {wished ? <Heart size={18} fill="currentColor" strokeWidth={0} /> : <Heart size={18} />}
         </button>
         <button className="quick-add" onClick={handleAdd}>
-          {added ? '✓' : '+'} {t.product.quickAdd}
+          {added ? <Check size={16} /> : <Plus size={16} />} {t.product.quickAdd}
         </button>
       </div>
       <div className="card-body">
@@ -69,7 +70,7 @@ export default function ProductCard({ product, qty }) {
             onClick={handleAdd}
             aria-label={t.common.addToCart}
           >
-            {added ? '✓' : '+'}
+            {added ? <Check size={16} /> : <Plus size={16} />}
           </button>
         </div>
       </div>

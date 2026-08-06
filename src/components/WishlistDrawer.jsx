@@ -4,6 +4,7 @@ import { useLang } from '../i18n/LanguageContext.jsx';
 import { useWishlist } from '../context/WishlistContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { byId } from '../data/products.js';
+import { X, Heart } from './icons.jsx';
 
 export default function WishlistDrawer() {
   const { t, lang } = useLang();
@@ -24,7 +25,7 @@ export default function WishlistDrawer() {
           <h2>
             {t.wishlist.title} <span className="drawer-count">({count})</span>
           </h2>
-          <button className="drawer-close" onClick={() => setOpen(false)}>✕</button>
+          <button className="drawer-close" onClick={() => setOpen(false)}><X size={22} /></button>
         </div>
 
         {items.length === 0 ? (
@@ -60,8 +61,8 @@ export default function WishlistDrawer() {
                     </button>
                   </div>
                 </div>
-                <button className="heart-btn active" onClick={() => toggle(p.id)} aria-label="♥">
-                  ♥
+                <button className="heart-btn active" onClick={() => toggle(p.id)} aria-label={t.wishlist.title}>
+                  <Heart size={18} fill="currentColor" strokeWidth={0} />
                 </button>
               </li>
             ))}

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../i18n/LanguageContext.jsx';
 import { byCategory } from '../data/products.js';
 import Reveal from './Reveal.jsx';
+import { ArrowRight } from './icons.jsx';
 
 export default function CategoryTiles() {
   const { t } = useLang();
@@ -27,7 +28,7 @@ export default function CategoryTiles() {
               <div className="tile-body">
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
-                <span className="tile-cta">{t.common.shopNow} →</span>
+                <span className="tile-cta">{t.common.shopNow} <ArrowRight size={14} /></span>
               </div>
             </Link>
           </Reveal>
