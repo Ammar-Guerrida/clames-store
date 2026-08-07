@@ -219,11 +219,16 @@ main {
 }
 
 .util-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--ink);
-  padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 50%;
   font-size: 0.85rem;
   font-weight: 700;
   transition: all 0.2s;
@@ -239,11 +244,13 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 50%;
   font-size: 1.1rem;
-  padding: 7px 12px;
   color: var(--ink);
   transition: all 0.2s;
 }
@@ -251,6 +258,21 @@ main {
 .cart-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.nav-actions button svg,
+.mobile-icons button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-actions .i-sun,
+.nav-actions .i-heart,
+.nav-actions .i-cart,
+.mobile-icons .i-heart,
+.mobile-icons .i-cart {
+  transform: scale(0.91);
+  transform-origin: center;
 }
 
 .badge {
@@ -286,12 +308,13 @@ main {
   display: none;
   align-items: center;
   justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 1.15rem;
+  border-radius: 50%;
   color: var(--ink);
-  padding: 7px 12px;
 }
 
 .menu-backdrop {
@@ -442,9 +465,11 @@ main {
 .search-toggle {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 50%;
   font-size: 1rem;
-  padding: 8px 12px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   color: var(--ink);
   transition: all 0.2s;
   display: inline-flex;
